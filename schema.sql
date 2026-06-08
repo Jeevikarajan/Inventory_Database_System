@@ -41,7 +41,7 @@ SELECT
     p.name AS product_name,
     p.price,
     s.name AS supplier_name,
-    c.category_name AS category_name
+    c.name AS category_name
 FROM products p
 JOIN suppliers s ON p.supplier_id = s.supplier_id
 JOIN categories c ON p.category_id = c.category_id;

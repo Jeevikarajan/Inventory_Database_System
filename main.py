@@ -4,7 +4,7 @@ from sqlalchemy.orm import sessionmaker, declarative_base, Session, relationship
 from fastapi import HTTPException
 
 # DATABASE CONFIG
-DATABASE_URL = "postgresql://postgres:postgres@localhost/inventory_db"
+DATABASE_URL = "postgresql://postgres:postgres123@database-1.cxmmayqqy861.eu-north-1.rds.amazonaws.com:5432/postgres"
 
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(bind=engine)
@@ -17,7 +17,7 @@ class Supplier(Base):
 
     supplier_id = Column(Integer, primary_key=True, index=True)
     name = Column(String, nullable=False)
-    contact = Column(String, nullable=False)
+    contact_info= Column(String, nullable=False)
 
     products = relationship("Product", back_populates="supplier")
 
@@ -25,7 +25,7 @@ class Category(Base):
     __tablename__ = "categories"
 
     category_id = Column(Integer, primary_key=True, index=True)
-    category_name = Column(String, nullable=False)
+    name = Column(String, nullable=False)
 
     products = relationship("Product", back_populates="category")
 
@@ -63,7 +63,7 @@ def home():
 # SUPPLIERS
 @app.post("/suppliers")
 def create_supplier(name: str, contact: str, db: Session = Depends(get_db)):
-    supplier = Supplier(name=name, contact=contact)
+    supplier = Supplier(name=name, contact_info=contact)
     db.add(supplier)
     db.commit()
     db.refresh(supplier)
@@ -76,7 +76,7 @@ def get_suppliers(db: Session = Depends(get_db)):
 # CATEGORIES
 @app.post("/categories")
 def create_category(category_name: str, db: Session = Depends(get_db)):
-    category = Category(category_name=category_name)
+    category = Category(name=category_name)
     db.add(category)
     db.commit()
     db.refresh(category)
@@ -132,3 +132,4 @@ def get_product(product_id: int, db: Session = Depends(get_db)):
     if not product:
         raise HTTPException(status_code=404, detail="Product not found")
     return product
+	
